@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>medicine7999 主页</title>
+<meta name="claude:search" content="一个深色的个人学术主页，样式参考 SIGGRAPH 作者常用的 github.io 主页：顶部简介，下面是项目列表与笔记站列表，每项配一张示意图和链接。内容涉及 CG 特效、物理模拟、几何计算笔记和一个自研图形引擎。Notion 式深色排版，红色行内术语。">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#191919;color:rgba(255,255,255,.82);font:16px/1.65 ui-sans-serif,-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;color-scheme:dark}
+a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+a:hover{text-decoration-color:rgba(255,255,255,.8)}
+a:focus-visible{outline:2px solid #eb5757;outline-offset:2px;border-radius:3px}
+code{font:0.88em/1 "SFMono-Regular",Menlo,Consolas,monospace;color:#eb5757;background:rgba(135,131,120,.15);padding:.2em .4em;border-radius:4px;white-space:nowrap}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+nav{border-bottom:1px solid #2f2f2f}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:56px}
+nav b{font-weight:600;color:#fff}
+nav div{display:flex;gap:20px;flex-wrap:wrap}
+nav div a{text-decoration:none;color:#9b9b9b;padding:10px 0}
+nav div a:hover{color:#fff}
+header{padding:56px 0 40px;border-bottom:1px solid #2f2f2f}
+header .wrap{display:block}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;color:#fff;font-weight:700;letter-spacing:-.01em}
+.role{color:#9b9b9b;margin:0 0 22px}
+header p{margin:0 0 14px;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
+.tags code{font-size:14px}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #373737;border-radius:6px;text-decoration:none;color:#e6e6e6;background:#202020}
+.btn:hover{background:#2a2a2a}
+.btn svg{width:18px;height:18px;fill:currentColor}
+section{padding:44px 0;border-bottom:1px solid #2f2f2f}
+h2{font-size:22px;line-height:1.2;margin:0 0 24px;color:#fff;font-weight:600}
+.item{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid #262626}
+.item:first-of-type{border-top:0;padding-top:0}
+.thumb{width:220px;aspect-ratio:16/10;border-radius:8px;background:#202020;border:1px solid #2f2f2f;overflow:hidden;display:grid;place-items:center}
+.thumb svg,.thumb img{width:100%;height:100%;display:block}
+.thumb img{object-fit:contain;padding:14px}
+h3{font-size:18px;line-height:1.3;margin:0 0 2px;color:#fff;font-weight:600}
+.sub{color:#9b9b9b;font-size:15px;margin:0 0 8px}
+.item p{margin:0 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.links span{color:#7a7a7a}
+footer{padding:28px 0 48px;color:#7a7a7a;font-size:14px}
+@media(max-width:700px){
+ header{padding:36px 0 32px}
+  .item{grid-template-columns:minmax(0,1fr);gap:14px}
+ .thumb{width:100%;max-width:420px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>medicine7999</b><div><a href="#projects">项目</a><a href="#notes">笔记站</a><a href="#links">链接</a></div></div></nav>
+
+<header><div class="wrap">
+<div>
+<h1>medicine7999</h1>
+<p class="role">CG 特效 · 物理模拟 · 图形引擎开发</p>
+<p>美术出身，做过泥塑，之后转向程序化 CG 特效与物理模拟。日常工作以 Houdini 为主，关注流体、烟火、布料与刚体破碎，以及它们背后的几何数据结构和数值解法。</p>
+<p>目前在开发自己的图形引擎 Medessay：以节点网络组织几何与动力学计算，几何运行时与模拟求解都从底层自行实现。学习过程中的原理与工程经验整理成三个公开的笔记站。</p>
+<div class="tags"><code>FLIP</code><code>Pyro</code><code>Vellum</code><code>RBD</code><code>VEX</code><code>Volume</code><code>C++26</code><code>CUDA</code></div>
+<div class="contact" id="links">
+<a class="btn" href="https://github.com/medicine7999"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+</div>
+</div>
+</div></header>
+
+<section id="projects"><div class="wrap">
+<h2>项目</h2>
+<div class="item">
+<div class="thumb"><img src="medessay-logo.png" alt="Medessay 标志：银色碎瓷半脸"></div>
+<div>
+<h3>Medessay</h3>
+<p class="sub">自研图形引擎 · 开发中</p>
+<p>面向 Windows 与 NVIDIA GPU 的节点式几何与模拟引擎。几何运行时 Topolink 以 <code>C++26</code> 编写，GPU 部分基于 <code>CUDA</code>；动力学直接复用几何节点，不再单独设立动力学网络，布料、刚体与粒子统一为带约束的粒子系统。视口、节点图与时间线都直接绘制在 <code>D3D12</code> 上。</p>
+<div class="links"><span>代码仓库暂未公开</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="notes"><div class="wrap">
+<h2>笔记站</h2>
+
+<div class="item">
+<div class="thumb"><svg viewBox="0 0 220 138" aria-hidden="true">
+<g stroke="#5a5a5a" stroke-width="1.5" fill="none">
+<path d="M30 24H190M30 69H190M30 114H190M30 24V114M70 24V114M110 24V114M150 24V114M190 24V114"/>
+<path d="M30 69L70 24M70 69L110 24M110 69L150 24M150 69L190 24M30 114L70 69M70 114L110 69M110 114L150 69M150 114L190 69"/>
+</g>
+<path d="M110 69L150 24L150 69Z" fill="rgba(235,87,87,.18)"/>
+<g stroke="#eb5757" stroke-width="2.2" fill="#eb5757">
+<path d="M114 65L144 30" fill="none"/><path d="M144 30l-7 2.5 4 3.5z"/>
+<path d="M146 34V64" fill="none"/><path d="M146 66l-3-7h6z"/>
+<path d="M142 66H116" fill="none"/><path d="M114 66l7-3v6z"/>
+</g>
+<g fill="#d4d4d4"><circle cx="110" cy="69" r="3"/><circle cx="150" cy="24" r="3"/><circle cx="150" cy="69" r="3"/></g>
+</svg></div>
+<div>
+<h3>Discrete Atlas</h3>
+<p class="sub">几何模拟计算 · 知识架构</p>
+<p>CG 与物理模拟的原理文档：存储结构、mesh 拓扑、Volume 与 Point Cloud 的空间查询、约束动力学、流体与数值方法，按知识架构组织成十一个板块，配交互示意图。</p>
+<div class="links"><a href="https://medicine7999.github.io/Discrete-Atlas/">网站</a><a href="https://github.com/medicine7999/Discrete-Atlas">GitHub</a></div>
+</div>
+</div>
+
+<div class="item">
+<div class="thumb"><svg viewBox="0 0 220 138" aria-hidden="true">
+<g fill="none" stroke-linecap="round">
+<path d="M20 30C80 30 110 34 130 60S150 118 150 124" stroke="#4a4a4a" stroke-width="1.5"/>
+<path d="M20 44C74 44 100 48 118 70S134 118 134 124" stroke="#5a5a5a" stroke-width="1.5"/>
+<path d="M20 58C68 58 90 62 106 80S118 118 118 124" stroke="#6a6a6a" stroke-width="1.5"/>
+<path d="M20 72C62 72 80 76 94 90S102 118 102 124" stroke="#7a7a7a" stroke-width="1.5"/>
+</g>
+<g fill="#eb5757">
+<circle cx="128" cy="58" r="3"/><circle cx="141" cy="84" r="2.6"/><circle cx="147" cy="106" r="2.2"/>
+<circle cx="116" cy="68" r="3"/><circle cx="127" cy="90" r="2.6"/><circle cx="132" cy="110" r="2.2"/>
+<circle cx="104" cy="78" r="3"/><circle cx="112" cy="96" r="2.6"/><circle cx="117" cy="112" r="2.2"/>
+</g>
+<g fill="#d4d4d4" opacity=".55"><circle cx="160" cy="124" r="2"/><circle cx="170" cy="120" r="1.6"/><circle cx="92" cy="122" r="1.8"/><circle cx="84" cy="118" r="1.4"/><circle cx="180" cy="124" r="1.4"/></g>
+<path d="M70 125H200" stroke="#4a4a4a" stroke-width="1.5"/>
+</svg></div>
+<div>
+<h3>FX Craft Memories</h3>
+<p class="sub">特效工程与技巧</p>
+<p>Houdini 特效工程记录与可复用技巧：瀑布、海浪、烟火、破碎与群体等工程项目，粒子、流体、约束与预览流程中的做法，以及性能实测。</p>
+<div class="links"><a href="https://medicine7999.github.io/FX-Craft-Memories/">网站</a><a href="https://github.com/medicine7999/FX-Craft-Memories">GitHub</a></div>
+</div>
+</div>
+
+<div class="item">
+<div class="thumb"><svg viewBox="0 0 220 138" aria-hidden="true">
+<g stroke="#373737" stroke-width="1"><path d="M24 22H196M24 41H196M24 60H196M24 79H196M24 98H196M24 117H196"/></g>
+<g fill="#6a6a6a">
+<circle cx="50" cy="31.5" r="2"/><circle cx="60" cy="31.5" r="2"/><circle cx="70" cy="31.5" r="2"/><circle cx="80" cy="31.5" r="2"/><circle cx="90" cy="31.5" r="2"/>
+<circle cx="55" cy="50.5" r="4"/><circle cx="72" cy="50.5" r="4"/><circle cx="89" cy="50.5" r="4"/>
+<rect x="46" y="64" width="46" height="11" rx="2"/>
+<rect x="52" y="82" width="34" height="13" rx="6"/>
+<rect x="44" y="101" width="50" height="12" rx="3"/>
+</g>
+<g fill="#eb5757" opacity=".85">
+<circle cx="130" cy="31.5" r="2"/><circle cx="140" cy="31.5" r="2"/><circle cx="150" cy="31.5" r="2"/><circle cx="160" cy="31.5" r="2"/><circle cx="170" cy="31.5" r="2"/>
+<circle cx="135" cy="50.5" r="4"/><circle cx="152" cy="50.5" r="4"/><circle cx="169" cy="50.5" r="4"/>
+<rect x="126" y="64" width="46" height="11" rx="2"/>
+<rect x="132" y="82" width="34" height="13" rx="6"/>
+<rect x="124" y="101" width="50" height="12" rx="3"/>
+</g>
+<path d="M110 22V117" stroke="#5a5a5a" stroke-width="1.5" stroke-dasharray="3 4"/>
+</svg></div>
+<div>
+<h3>Functional Medicine Memories</h3>
+<p class="sub">生活系统尺度大图</p>
+<p>以生物化学为基础的生活系统笔记：植物与人体并列，从分子、细胞到整体分六个尺度层级，连接营养摄入、代谢、训练与恢复。</p>
+<div class="links"><a href="https://medicine7999.github.io/Functional-Medicine-Memories/">网站</a><a href="https://github.com/medicine7999/Functional-Medicine-Memories">GitHub</a></div>
+</div>
+</div>
+
+</div></section>
+
+<footer><div class="wrap">© 2027 medicine7999 · 托管于 GitHub Pages</div></footer>
+</body>
+</html>
